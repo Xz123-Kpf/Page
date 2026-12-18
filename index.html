@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孤风暗影的主页</title>
+  <link rel="icon" href="https://beeimg.us.ci/temp/f59286aaf9b4bb9e8abc69922b492062.png" type="image/jpeg">
+
+  <!--
+  ============================================================
+  页面总览
+  ============================================================
+  进入编辑：
+    连续点击【左侧导航栏顶部头像】3 次（1.2 秒内），
+    输入密码 xiaozeng123，进入编辑模式。
+
+  子网页：
+    点击导航栏「其他内容」下的栏目，当前页面切换到子网页
+    （不新开标签页）。子网页保留左侧导航栏、横幅和页脚。
+    地址示例：
+      index.html#sub/s-about
+      index.html#sub/s-work
+
+  编辑模式：
+    - 直接点文字修改标题、正文、日期、链接文字、页脚
+    - 正文栏目标题右侧「删除栏目」
+    - 左侧导航栏每个栏目右侧「×」也可删除栏目
+    - 正文底部和侧边栏都有「+ 添加栏目」
+    - 时间列表 / 链接列表可添加条目、删除条目、改链接
+    - 底部工具栏：完成 / 导出 / 重置
+
+  数据：
+    保存在浏览器 localStorage，键名 gfay-page-data-v2。
+    换设备或清缓存不会带过去，要永久保存请点「导出」。
+
+  密码：
+    在下方 <script id="appScript"> 中搜索：
+      const EDIT_PASSWORD = 'xiaozeng123';
+  ============================================================
+  -->
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #777777;
+      --line: #e5e5e5;
+      --gutter: 24px;
+      --banner-image: url("https://beeimg.us.ci/temp/189b13b97bbebda9d66a4ea2c3e72083.jpg");
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ===== 左侧导航栏 ===== */
+    .sidebar {
+      width: 220px;
+      flex: 0 0 220px;
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+      height: 100vh;
+      overflow: hidden;
+      border-right: 1px solid var(--line);
+      background: var(--bg);
+      z-index: 100;
+      transition:
+        width 0.25s ease,
+        flex-basis 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .sidebar-inner {
+      width: 220px;
+      height: 100%;
+      overflow-y: auto;
+    }
+
+    .side-head {
+      position: relative;
+      height: 100px;
+      padding: 0 14px 14px 14px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      background-image: var(--banner-image);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    .side-head::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.05) 0%,
+        rgba(0, 0, 0, 0.65) 100%
+      );
+      pointer-events: none;
+    }
+
+    .side-head > * { position: relative; z-index: 1; }
+
+    .side-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      box-shadow:
+        0 0 4px rgba(255, 255, 255, 0.45),
+        0 0 12px rgba(255, 255, 255, 0.22),
+        0 0 24px rgba(255, 255, 255, 0.1);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .side-avatar:hover,
+    .side-avatar:active {
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 0 6px rgba(255, 255, 255, 0.6),
+        0 0 16px rgba(255, 255, 255, 0.32),
+        0 0 32px rgba(255, 255, 255, 0.16);
+    }
+
+    .side-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      padding-bottom: 2px;
+    }
+
+    .side-close {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      cursor: pointer;
+      z-index: 2;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .side-close:hover { color: #fff; border-color: #fff; }
+
+    .side-nav { padding: 16px 14px; }
+
+    .side-view-title {
+      display: block;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .side-view-title:first-child { margin-top: 0; }
+    .side-view-title.active { color: var(--text); }
+    .side-view-title:hover { color: var(--text); }
+
+    .side-link-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 2px;
+      border-left: 1px solid var(--line);
+    }
+
+    .side-link {
+      display: block;
+      padding: 6px 0 6px 12px;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: none;
+      flex: 1;
+      min-width: 0;
+      transition: color 0.15s ease;
+    }
+
+    .side-link:hover { color: var(--text); }
+
+    .side-link.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .side-link-del {
+      font: inherit;
+      font-size: 12px;
+      line-height: 1;
+      padding: 2px 5px;
+      color: #c00;
+      background: transparent;
+      border: 1px solid #f0c8c8;
+      border-radius: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .side-link-del:hover { border-color: #c00; }
+
+    .side-add-section {
+      display: block;
+      width: calc(100% - 12px);
+      margin: 8px 0 4px 12px;
+      padding: 5px 8px;
+      font: inherit;
+      font-size: 12px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .side-add-section:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .main { flex: 1; min-width: 0; }
+    .backdrop { display: none; }
+
+    @media (min-width: 901px) {
+      body.sidebar-collapsed .sidebar {
+        width: 0;
+        flex-basis: 0;
+        border-right-color: transparent;
+      }
+
+      body.sidebar-collapsed .menu-btn-desktop { display: flex; }
+    }
+
+    /* ===== 顶部横幅 ===== */
+    .banner {
+      position: relative;
+      height: 280px;
+      background-image: var(--banner-image);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: #fff;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.05) 0%,
+        rgba(0, 0, 0, 0.6) 100%
+      );
+      pointer-events: none;
+    }
+
+    .menu-btn,
+    .menu-btn-desktop {
+      position: absolute;
+      top: 16px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .menu-btn { right: 16px; }
+    .menu-btn-desktop { left: 16px; }
+
+    .banner-inner {
+      position: relative;
+      z-index: 1;
+      width: min(640px, calc(100% - var(--gutter) * 2));
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px 0;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      box-shadow:
+        0 0 4px rgba(255, 255, 255, 0.45),
+        0 0 12px rgba(255, 255, 255, 0.22),
+        0 0 24px rgba(255, 255, 255, 0.1);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .avatar:hover,
+    .avatar:active {
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 0 6px rgba(255, 255, 255, 0.6),
+        0 0 16px rgba(255, 255, 255, 0.32),
+        0 0 32px rgba(255, 255, 255, 0.16);
+    }
+
+    .profile-info h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .profile-info p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ===== 正文 ===== */
+    .page {
+      width: min(640px, calc(100% - var(--gutter) * 2));
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    body.sub-page #mainView,
+    body.sub-page #subView {
+      display: none !important;
+    }
+
+    #subPageView { display: none; }
+    #subPageView.active { display: block; }
+
+    .sub-page-back {
+      display: inline-block;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .sub-page-back:hover { color: var(--text); }
+
+    .section { margin-top: 44px; }
+    .view > .section:first-child { margin-top: 0; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .label {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .content p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .content p:last-child { margin-bottom: 0; }
+
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .list li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      font-size: 15.5px;
+    }
+
+    .list li:last-child { border-bottom: 1px solid var(--line); }
+
+    .list .date {
+      color: var(--muted);
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .list .item-text { flex: 1; min-width: 0; }
+
+    .list a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .list a:hover { border-bottom-color: var(--text); }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-top: 16px;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: #aaaaaa;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    footer .stats { display: block; margin-top: 6px; }
+
+    /* ===== 编辑态 ===== */
+    body.editing [contenteditable] {
+      outline: 1px dashed #d0d0d0;
+      outline-offset: 4px;
+      border-radius: 2px;
+      min-width: 20px;
+      white-space: pre-wrap;
+      cursor: text;
+    }
+
+    body.editing [contenteditable]:focus { outline: 1px solid var(--text); }
+
+    body.editing .list a { border-bottom: 1px dashed #d0d0d0; }
+
+    .mini-btn {
+      font: inherit;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mini-btn:hover { border-color: var(--text); color: var(--text); }
+    .mini-btn.danger { color: #c00; border-color: #f0c8c8; }
+    .mini-btn.danger:hover { border-color: #c00; }
+    .mini-btn.primary { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .add-section-btn {
+      display: block;
+      width: 100%;
+      margin-top: 32px;
+      padding: 12px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .add-section-btn:hover { border-color: var(--text); color: var(--text); }
+    .add-item { margin-top: 12px; }
+
+    /* ===== 编辑工具栏 ===== */
+    #editorBar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100% - 24px);
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+      font-size: 13px;
+    }
+
+    #editorBar[hidden] { display: none; }
+    .editing-tag { font-weight: 600; padding: 0 6px; }
+
+    /* ===== 弹窗 ===== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      width: min(320px, 100%);
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-title { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+
+    .modal-input {
+      width: 100%;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .modal-input:focus { outline: none; border-color: var(--text); }
+
+    .modal-error {
+      margin: 8px 0 0;
+      min-height: 16px;
+      font-size: 12px;
+      color: #c00;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* ===== 手机适配 ===== */
+    @media (max-width: 900px) {
+      .layout { display: block; }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        max-width: 82vw;
+        flex-basis: auto;
+        height: 100%;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        z-index: 300;
+        box-shadow: 8px 0 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-inner { width: 100%; }
+
+      .backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.28);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 250;
+      }
+
+      .backdrop.open { opacity: 1; pointer-events: auto; }
+      .menu-btn { display: flex; }
+    }
+
+    @media (max-width: 520px) {
+      :root { --gutter: 16px; }
+      .banner { height: 200px; }
+      .banner-inner { padding: 16px 0; }
+
+      .avatar {
+        width: 60px;
+        height: 60px;
+        border-width: 1px;
+        box-shadow:
+          0 0 3px rgba(255, 255, 255, 0.45),
+          0 0 9px rgba(255, 255, 255, 0.22),
+          0 0 18px rgba(255, 255, 255, 0.1);
+      }
+
+      .avatar:hover,
+      .avatar:active {
+        box-shadow:
+          0 0 5px rgba(255, 255, 255, 0.6),
+          0 0 12px rgba(255, 255, 255, 0.32),
+          0 0 24px rgba(255, 255, 255, 0.16);
+      }
+
+      .side-avatar {
+        width: 34px;
+        height: 34px;
+        border-width: 1px;
+        box-shadow:
+          0 0 3px rgba(255, 255, 255, 0.45),
+          0 0 9px rgba(255, 255, 255, 0.22),
+          0 0 18px rgba(255, 255, 255, 0.1);
+      }
+
+      .side-avatar:hover,
+      .side-avatar:active {
+        box-shadow:
+          0 0 5px rgba(255, 255, 255, 0.6),
+          0 0 12px rgba(255, 255, 255, 0.32),
+          0 0 24px rgba(255, 255, 255, 0.16);
+      }
+
+      .profile-info h1 { font-size: 18px; }
+      .profile-info p { font-size: 13px; }
+
+      .page { padding: 32px 0 48px; }
+      .section { margin-top: 32px; }
+      .section-head { margin-bottom: 12px; }
+
+      .label { font-size: 11px; }
+      .content p { font-size: 15px; }
+
+      .list li { padding: 12px 0; font-size: 15px; gap: 8px; }
+      .list .date { font-size: 12.5px; }
+
+      footer { margin-top: 40px; font-size: 12px; }
+
+      #editorBar { bottom: 10px; gap: 6px; padding: 6px 8px; }
+      #editorBar .mini-btn { font-size: 11px; padding: 3px 6px; }
+    }
+
+    @media (max-width: 380px) {
+      .banner { height: 180px; }
+      .banner-inner { padding: 12px 0; }
+      .avatar { width: 52px; height: 52px; }
+      .profile-info h1 { font-size: 16px; }
+      .profile-info p { font-size: 12px; }
+      .page { padding: 24px 0 40px; }
+      .section { margin-top: 28px; }
+    }
+
+    @media (max-width: 900px) and (orientation: landscape) {
+      .banner { height: 150px; }
+      .banner-inner { padding: 12px 0; }
+      .avatar { width: 52px; height: 52px; }
+      .profile-info h1 { font-size: 17px; }
+      .profile-info p { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .sidebar { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="side-head">
+          <img class="side-avatar" id="sideAvatar" alt="">
+          <div class="side-name" id="sideName"></div>
+          <button class="side-close" onclick="collapseSidebar()" aria-label="收起导航">×</button>
+        </div>
+        <nav class="side-nav">
+          <div id="sideSections"></div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop" onclick="closeSidebar()"></div>
+
+    <div class="main">
+      <header class="banner">
+        <button class="menu-btn-desktop" onclick="openSidebar()" aria-label="展开导航">☰</button>
+        <button class="menu-btn" onclick="openSidebar()" aria-label="菜单">☰</button>
+        <div class="banner-inner">
+          <div class="profile-row">
+            <img class="avatar" id="avatar" alt="头像" />
+            <div class="profile-info">
+              <h1 id="profileName"></h1>
+              <p id="profileSign"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page">
+        <div id="mainView" class="view active"></div>
+        <div id="subView" class="view"></div>
+        <div id="subPageView" class="view"></div>
+
+        <footer>
+          <span id="footerCopy"></span>
+          <span class="stats">
+            本站已运行：<span id="run-time">计算中...</span>
+          </span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="editorBar" hidden>
+    <span class="editing-tag">编辑中</span>
+    <button class="mini-btn" onclick="exitEdit()">完成</button>
+    <button class="mini-btn" onclick="exportHTML()">导出</button>
+    <button class="mini-btn danger" onclick="resetData()">重置</button>
+  </div>
+
+  <div class="modal" id="pwModal">
+    <div class="modal-box">
+      <p class="modal-title">请输入编辑密码</p>
+      <input type="password" id="pwInput" class="modal-input" autocomplete="off">
+      <p class="modal-error" id="pwError"></p>
+      <div class="modal-actions">
+        <button class="mini-btn" onclick="closePwModal()">取消</button>
+        <button class="mini-btn primary" onclick="submitPw()">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="addModal">
+    <div class="modal-box">
+      <p class="modal-title">添加栏目</p>
+      <input id="newSectionTitle" class="modal-input" placeholder="栏目标题">
+      <select id="newSectionType" class="modal-input" style="margin-top:10px;">
+        <option value="text">文本段落</option>
+        <option value="list">时间列表</option>
+        <option value="links">链接列表</option>
+      </select>
+      <div class="modal-actions">
+        <button class="mini-btn" onclick="closeAddModal()">取消</button>
+        <button class="mini-btn primary" onclick="confirmAddSection()">添加</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="promptModal">
+    <div class="modal-box">
+      <p class="modal-title" id="promptTitle"></p>
+      <input id="promptInput" class="modal-input" autocomplete="off">
+      <div class="modal-actions">
+        <button class="mini-btn" id="promptCancel">取消</button>
+        <button class="mini-btn primary" id="promptOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="appScript">
+    const EDIT_PASSWORD = 'xiaozeng123';
+
+    const STORAGE_KEY = 'gfay-page-data-v2';
+
+    const DEFAULT_DATA = {
+      name: '孤风暗影',
+      sign: '光明的前面尽是黑暗',
+      avatar: 'https://beeimg.us.ci/temp/f59286aaf9b4bb9e8abc69922b492062.png',
+      banner: 'https://beeimg.us.ci/temp/189b13b97bbebda9d66a4ea2c3e72083.jpg',
+      footer: '© 2026 孤风暗影 · 保留所有权利',
+      startDate: '2026-11-28',
+      views: {
+        main: {
+          label: '主页',
+          sections: [
+            {
+              id: 's-intro',
+              title: '简介',
+              type: 'text',
+              body: '隶属与后勤保障小组，常解决关于班级计算机问题，喜欢探讨关于计算机的相关知识，希望更多的人学会使用计算机并在其中获得乐趣。'
+            },
+            {
+              id: 's-updates',
+              title: '动态更新',
+              type: 'list',
+              items: [
+                { date: '2026.12.09', text: '再一次修复了冰点还原的问题' },
+                { date: '2026.11.18', text: '修复了电脑重启之后会删除桌面文件的问题。' }
+              ]
+            },
+            {
+              id: 's-links',
+              title: '相关链接',
+              type: 'links',
+              items: [
+                { text: 'B站', url: 'https://space.bilibili.com/3546639279065093' },
+                { text: '网盘资源', url: 'https://share.feijipan.com/s/njyCL35l' }
+              ],
+              note: 'QQ：3108179914'
+            }
+          ]
+        },
+        sub: {
+          label: '其他内容',
+          sections: [
+            {
+              id: 's-about',
+              title: '关于我',
+              type: 'text',
+              body: '常驻游戏有暗区突围和我的世界，不过更多的是探讨有关计算机的问题，拥有多年相关实践经验，当然大胆的勇气也是必不可少的。'
+            },
+            {
+              id: 's-work',
+              title: '工作记录',
+              type: 'text',
+              body: '本学期总共解决了两次关于冰点还原的问题，尤其是第二次，耗时 2 天左右才解决，浪费了我不少时间和精力，还好最后的结果还算是人意的。我大致探访了其他班级的情况，发现还是我唯一解决了关于冰点还原导致电脑“格式化”的问题，说起来还是有一点小骄傲的，haha...'
+            }
+          ]
+        }
+      }
+    };
+
+    let data = loadData();
+    let editing = false;
+    let currentView = 'main';
+    let addTargetView = 'main';
+    let subPageId = getSubPageId();
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.views) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    let saveTimer;
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveData, 300);
+    }
+
+    function setByPath(obj, path, value) {
+      const keys = path.split('.');
+      let cur = obj;
+      for (let i = 0; i < keys.length - 1; i++) {
+        cur = cur[keys[i]];
+        if (cur == null) return;
+      }
+      cur[keys[keys.length - 1]] = value;
+    }
+
+    function setEditable(el) {
+      if (!el) return;
+      if (editing) el.setAttribute('contenteditable', 'true');
+      else el.removeAttribute('contenteditable');
+    }
+
+    // ===== Hash 解析 =====
+    function getSubPageId() {
+      const hash = location.hash || '';
+      const m = hash.match(/^#sub\/(.+)$/);
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+
+    // ===== 同窗口跳转 =====
+    function openSubPage(id) {
+      const base = location.href.split('#')[0] || 'index.html';
+      const url = base + '#sub/' + encodeURIComponent(id);
+      history.pushState({ subId: id }, '', url);
+      subPageId = id;
+      window.scrollTo(0, 0);
+      renderAll();
+    }
+
+    function goHome(sectionId) {
+      const base = location.href.split('#')[0] || 'index.html';
+      const url = base + (sectionId ? '#' + sectionId : '');
+      history.pushState(null, '', url);
+      subPageId = null;
+      currentView = 'main';
+      renderAll();
+
+      if (sectionId) {
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function goView(viewKey) {
+      const base = location.href.split('#')[0] || 'index.html';
+      const url = base + (viewKey === 'sub' ? '#view-sub' : '');
+      history.pushState(null, '', url);
+      subPageId = null;
+      currentView = viewKey;
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    // ===== 子页面渲染 =====
+    function renderSubPage(id) {
+      const container = document.getElementById('subPageView');
+      if (!container) return;
+      container.innerHTML = '';
+      container.classList.add('active');
+
+      const back = document.createElement('a');
+      back.className = 'sub-page-back';
+      back.textContent = '← 返回主页';
+      back.href = 'javascript:void(0)';
+      back.onclick = () => goHome();
+      container.appendChild(back);
+
+      const sections = data.views.sub.sections || [];
+      let target = null;
+      let targetIndex = -1;
+      sections.forEach((sec, i) => {
+        if (sec.id === id) { target = sec; targetIndex = i; }
+      });
+
+      if (!target) {
+        const p = document.createElement('p');
+        p.style.color = 'var(--muted)';
+        p.textContent = '栏目不存在或已被删除。';
+        container.appendChild(p);
+      } else {
+        container.appendChild(renderSection('sub', targetIndex, target));
+      }
+    }
+
+    // ===== 渲染 =====
+    function renderAll() {
+      document.getElementById('avatar').src = data.avatar;
+      document.getElementById('sideAvatar').src = data.avatar;
+      document.getElementById('sideName').textContent = data.name;
+
+      const bannerUrl = String(data.banner || '').replace(/"/g, '%22');
+      document.documentElement.style.setProperty(
+        '--banner-image',
+        `url("${bannerUrl}")`
+      );
+
+      // footer 内容在两种模式下都要设置，保证子页面底部也显示
+      const footerEl = document.getElementById('footerCopy');
+      if (footerEl) {
+        footerEl.textContent = data.footer;
+        footerEl.dataset.path = 'footer';
+        setEditable(footerEl);
+      }
+
+      document.body.classList.toggle('editing', editing);
+      const bar = document.getElementById('editorBar');
+      if (editing) bar.removeAttribute('hidden');
+      else bar.setAttribute('hidden', '');
+
+      updateRuntime();
+
+      if (subPageId) {
+        document.body.classList.add('sub-page');
+        renderSubPage(subPageId);
+        renderSidebar();
+        return;
+      }
+
+      document.body.classList.remove('sub-page');
+
+      const subPageView = document.getElementById('subPageView');
+      if (subPageView) {
+        subPageView.innerHTML = '';
+        subPageView.classList.remove('active');
+      }
+
+      const nameEl = document.getElementById('profileName');
+      nameEl.textContent = data.name;
+      nameEl.dataset.path = 'name';
+      setEditable(nameEl);
+
+      const signEl = document.getElementById('profileSign');
+      signEl.textContent = data.sign;
+      signEl.dataset.path = 'sign';
+      setEditable(signEl);
+
+      renderSections('main');
+      renderSections('sub');
+      renderSidebar();
+
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const targetView = document.getElementById(currentView + 'View');
+      if (targetView) targetView.classList.add('active');
+    }
+
+    function renderSections(viewKey) {
+      const container = document.getElementById(viewKey + 'View');
+      container.innerHTML = '';
+
+      const sections = data.views[viewKey].sections || [];
+      sections.forEach((sec, index) => {
+        container.appendChild(renderSection(viewKey, index, sec));
+      });
+
+      if (editing) {
+        const btn = document.createElement('button');
+        btn.className = 'add-section-btn';
+        btn.textContent = '+ 添加栏目';
+        btn.onclick = () => openAddSection(viewKey);
+        container.appendChild(btn);
+      }
+    }
+
+    function renderSection(viewKey, index, sec) {
+      const base = 'views.' + viewKey + '.sections.' + index;
+      const el = document.createElement('section');
+      el.className = 'section';
+      el.id = sec.id;
+
+      const head = document.createElement('div');
+      head.className = 'section-head';
+
+      const title = document.createElement('p');
+      title.className = 'label';
+      title.textContent = sec.title || '';
+      title.dataset.path = base + '.title';
+      setEditable(title);
+      head.appendChild(title);
+
+      if (editing) {
+        const del = document.createElement('button');
+        del.className = 'mini-btn danger';
+        del.textContent = '删除栏目';
+        del.onclick = () => deleteSection(viewKey, index);
+        head.appendChild(del);
+      }
+
+      el.appendChild(head);
+
+      if (sec.type === 'text') {
+        const wrap = document.createElement('div');
+        wrap.className = 'content';
+        const p = document.createElement('p');
+        p.textContent = sec.body || '';
+        p.dataset.path = base + '.body';
+        setEditable(p);
+        wrap.appendChild(p);
+        el.appendChild(wrap);
+      }
+
+      if (sec.type === 'list' || sec.type === 'links') {
+        const ul = document.createElement('ul');
+        ul.className = 'list';
+
+        (sec.items || []).forEach((item, i) => {
+          const li = document.createElement('li');
+
+          if (sec.type === 'list') {
+            const date = document.createElement('span');
+            date.className = 'date';
+            date.textContent = item.date || '';
+            date.dataset.path = base + '.items.' + i + '.date';
+            setEditable(date);
+            li.appendChild(date);
+
+            const text = document.createElement('span');
+            text.className = 'item-text';
+            text.textContent = item.text || '';
+            text.dataset.path = base + '.items.' + i + '.text';
+            setEditable(text);
+            li.appendChild(text);
+          } else {
+            const a = document.createElement('a');
+            a.className = 'item-text';
+            a.textContent = item.text || '';
+            a.dataset.path = base + '.items.' + i + '.text';
+
+            if (editing) {
+              setEditable(a);
+            } else if (item.action === 'sub') {
+              a.href = 'javascript:void(0)';
+              a.setAttribute('onclick', "switchView('sub')");
+            } else {
+              a.href = item.url || '#';
+              a.target = '_blank';
+              a.rel = 'noopener';
+            }
+
+            li.appendChild(a);
+
+            if (editing) {
+              const editBtn = document.createElement('button');
+              editBtn.className = 'mini-btn';
+              editBtn.textContent = '改链接';
+              editBtn.onclick = () => editLink(viewKey, index, i);
+              li.appendChild(editBtn);
+            }
+          }
+
+          if (editing) {
+            const del = document.createElement('button');
+            del.className = 'mini-btn danger';
+            del.textContent = '×';
+            del.title = '删除条目';
+            del.onclick = () => deleteItem(viewKey, index, i);
+            li.appendChild(del);
+          }
+
+          ul.appendChild(li);
+        });
+
+        el.appendChild(ul);
+
+        if (sec.type === 'links' && sec.note != null) {
+          const note = document.createElement('p');
+          note.className = 'muted';
+          note.textContent = sec.note;
+          note.dataset.path = base + '.note';
+          setEditable(note);
+          el.appendChild(note);
+        }
+
+        if (editing) {
+          const add = document.createElement('button');
+          add.className = 'mini-btn add-item';
+          add.textContent = sec.type === 'list' ? '+ 添加条目' : '+ 添加链接';
+          add.onclick = () => {
+            if (sec.type === 'list') addListItem(viewKey, index);
+            else addLinkItem(viewKey, index);
+          };
+          el.appendChild(add);
+        }
+      }
+
+      return el;
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('sideSections');
+      container.innerHTML = '';
+
+      ['main', 'sub'].forEach(viewKey => {
+        const view = data.views[viewKey];
+
+        const groupTitle = document.createElement('a');
+        const isActiveGroup =
+          (!subPageId && currentView === viewKey) ||
+          (subPageId && viewKey === 'sub');
+        groupTitle.className = 'side-view-title' + (isActiveGroup ? ' active' : '');
+        groupTitle.textContent = view.label;
+
+        if (subPageId) {
+          if (viewKey === 'main') {
+            groupTitle.setAttribute('onclick', "goView('main')");
+          } else {
+            groupTitle.setAttribute('onclick', "goView('sub')");
+          }
+        } else {
+          groupTitle.setAttribute('onclick', "switchView('" + viewKey + "', true)");
+        }
+        container.appendChild(groupTitle);
+
+        (view.sections || []).forEach((sec, index) => {
+          const row = document.createElement('div');
+          row.className = 'side-link-row';
+
+          const a = document.createElement('a');
+          a.className = 'side-link';
+          a.textContent = sec.title || '';
+
+          if (viewKey === 'sub') {
+            if (subPageId && subPageId === sec.id) {
+              a.classList.add('active');
+              a.setAttribute('onclick', 'return false;');
+            } else {
+              a.setAttribute('onclick', "openSubPage('" + sec.id + "')");
+            }
+          } else {
+            if (subPageId) {
+              a.setAttribute('onclick', "goHome('" + sec.id + "')");
+            } else {
+              a.setAttribute('onclick', "goSection('" + viewKey + "','" + sec.id + "')");
+            }
+          }
+
+          row.appendChild(a);
+
+          if (editing) {
+            const del = document.createElement('button');
+            del.className = 'side-link-del';
+            del.type = 'button';
+            del.textContent = '×';
+            del.title = '删除栏目';
+            del.setAttribute('aria-label', '删除栏目');
+            del.onclick = () => deleteSection(viewKey, index);
+            row.appendChild(del);
+          }
+
+          container.appendChild(row);
+        });
+
+        if (editing) {
+          const addBtn = document.createElement('button');
+          addBtn.className = 'side-add-section';
+          addBtn.textContent = '+ 添加栏目';
+          addBtn.onclick = () => openAddSection(viewKey);
+          container.appendChild(addBtn);
+        }
+      });
+    }
+
+    function updateRuntime() {
+      const el = document.getElementById('run-time');
+      if (!el) return;
+
+      const parts = String(data.startDate || '2026-11-28')
+        .split('-')
+        .map(Number);
+      const start = new Date(parts[0], parts[1] - 1, parts[2]);
+      const diff = new Date() - start;
+
+      if (diff < 0) {
+        el.textContent = '尚未建站';
+        return;
+      }
+      el.textContent = Math.floor(diff / 86400000) + ' 天';
+    }
+
+    function switchView(target, noScroll) {
+      if (subPageId) return;
+      currentView = target;
+
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const el = document.getElementById(target + 'View');
+      if (el) el.classList.add('active');
+
+      renderSidebar();
+
+      if (!noScroll) window.scrollTo(0, 0);
+
+      closeSidebar();
+    }
+
+    function goSection(viewKey, id) {
+      if (subPageId) return;
+      if (currentView !== viewKey) switchView(viewKey, true);
+
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+
+      closeSidebar();
+    }
+
+    function isMobile() {
+      return window.matchMedia('(max-width: 900px)').matches;
+    }
+
+    function openSidebar() {
+      if (isMobile()) {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('backdrop').classList.add('open');
+      } else {
+        document.body.classList.remove('sidebar-collapsed');
+      }
+    }
+
+    function closeSidebar() {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('backdrop');
+      if (sb) sb.classList.remove('open');
+      if (bd) bd.classList.remove('open');
+    }
+
+    function collapseSidebar() {
+      if (isMobile()) {
+        closeSidebar();
+      } else {
+        document.body.classList.add('sidebar-collapsed');
+      }
+    }
+
+    let avatarClicks = 0;
+    let avatarTimer = null;
+
+    document.getElementById('sideAvatar').addEventListener('click', () => {
+      if (editing) return;
+
+      avatarClicks++;
+      clearTimeout(avatarTimer);
+
+      if (avatarClicks >= 3) {
+        avatarClicks = 0;
+        openPwModal();
+      } else {
+        avatarTimer = setTimeout(() => { avatarClicks = 0; }, 1200);
+      }
+    });
+
+    function openPwModal() {
+      document.getElementById('pwInput').value = '';
+      document.getElementById('pwError').textContent = '';
+      document.getElementById('pwModal').classList.add('open');
+      setTimeout(() => document.getElementById('pwInput').focus(), 50);
+    }
+
+    function closePwModal() {
+      document.getElementById('pwModal').classList.remove('open');
+    }
+
+    function submitPw() {
+      const val = document.getElementById('pwInput').value;
+
+      if (val === EDIT_PASSWORD) {
+        closePwModal();
+        enterEdit();
+      } else {
+        document.getElementById('pwError').textContent = '密码错误';
+        document.getElementById('pwInput').value = '';
+        document.getElementById('pwInput').focus();
+      }
+    }
+
+    document.getElementById('pwInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') submitPw();
+      if (e.key === 'Escape') closePwModal();
+    });
+
+    function enterEdit() {
+      editing = true;
+      renderAll();
+    }
+
+    function exitEdit() {
+      editing = false;
+      saveData();
+      renderAll();
+    }
+
+    function resetData() {
+      if (!confirm('确定要清除所有编辑内容并恢复默认吗？')) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      location.reload();
+    }
+
+    function openAddSection(viewKey) {
+      addTargetView = viewKey;
+      document.getElementById('newSectionTitle').value = '';
+      document.getElementById('newSectionType').value = 'text';
+      document.getElementById('addModal').classList.add('open');
+      setTimeout(() => document.getElementById('newSectionTitle').focus(), 50);
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.remove('open');
+    }
+
+    function confirmAddSection() {
+      const title =
+        document.getElementById('newSectionTitle').value.trim() || '新栏目';
+      const type = document.getElementById('newSectionType').value;
+      const id =
+        's-' + Date.now().toString(36) +
+        Math.random().toString(36).slice(2, 5);
+
+      const sec = { id, title, type };
+      if (type === 'text') sec.body = '';
+      else if (type === 'list') sec.items = [];
+      else if (type === 'links') { sec.items = []; sec.note = ''; }
+
+      data.views[addTargetView].sections.push(sec);
+      saveData();
+      closeAddModal();
+
+      if (subPageId && addTargetView === 'sub') {
+        renderAll();
+        return;
+      }
+
+      if (currentView !== addTargetView) switchView(addTargetView, true);
+      renderAll();
+
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function deleteSection(viewKey, index) {
+      if (!confirm('确定删除这个栏目吗？')) return;
+      const sec = data.views[viewKey].sections[index];
+      data.views[viewKey].sections.splice(index, 1);
+      saveData();
+
+      if (subPageId && sec && sec.id === subPageId) {
+        goHome();
+        return;
+      }
+
+      renderAll();
+    }
+
+    function addListItem(viewKey, index) {
+      data.views[viewKey].sections[index].items.push({ date: '', text: '' });
+      saveData();
+      renderAll();
+    }
+
+    function deleteItem(viewKey, index, i) {
+      data.views[viewKey].sections[index].items.splice(i, 1);
+      saveData();
+      renderAll();
+    }
+
+    function promptModal(title, defaultValue) {
+      return new Promise(resolve => {
+        const modal = document.getElementById('promptModal');
+        document.getElementById('promptTitle').textContent = title;
+
+        const input = document.getElementById('promptInput');
+        input.value = defaultValue || '';
+        modal.classList.add('open');
+
+        setTimeout(() => {
+          input.focus();
+          input.select();
+        }, 50);
+
+        const ok = document.getElementById('promptOk');
+        const cancel = document.getElementById('promptCancel');
+
+        function cleanup() {
+          modal.classList.remove('open');
+          ok.onclick = null;
+          cancel.onclick = null;
+          input.onkeydown = null;
+        }
+
+        ok.onclick = () => {
+          const v = input.value;
+          cleanup();
+          resolve(v);
+        };
+
+        cancel.onclick = () => {
+          cleanup();
+          resolve(null);
+        };
+
+        input.onkeydown = e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            ok.click();
+          }
+          if (e.key === 'Escape') cancel.click();
+        };
+      });
+    }
+
+    async function editLink(viewKey, index, i) {
+      const item = data.views[viewKey].sections[index].items[i];
+      const url = await promptModal('链接地址', item.url || 'https://');
+      if (url === null) return;
+
+      item.url = url.trim();
+      saveData();
+      renderAll();
+    }
+
+    async function addLinkItem(viewKey, index) {
+      const text = await promptModal('链接文字', '');
+      if (text === null) return;
+
+      const url = await promptModal('链接地址', 'https://');
+      if (url === null) return;
+
+      data.views[viewKey].sections[index].items.push({
+        text: text.trim() || '链接',
+        url: url.trim() || '#'
+      });
+      saveData();
+      renderAll();
+    }
+
+    document.addEventListener('input', e => {
+      if (!editing) return;
+      const el = e.target;
+      if (!el || !el.dataset || !el.dataset.path) return;
+
+      setByPath(data, el.dataset.path, el.textContent);
+      scheduleSave();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (
+        e.key === 'Enter' &&
+        e.target &&
+        e.target.isContentEditable &&
+        !e.shiftKey
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (!isMobile()) closeSidebar();
+    });
+
+    // 浏览器前进/后退时同步子页面状态
+    window.addEventListener('popstate', () => {
+      const id = getSubPageId();
+      if (id !== subPageId) {
+        subPageId = id;
+        if (!id) currentView = 'main';
+        renderAll();
+      }
+    });
+
+    document.getElementById('pwModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closePwModal();
+    });
+
+    document.getElementById('addModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeAddModal();
+    });
+
+    document.getElementById('promptModal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) {
+        const cancel = document.getElementById('promptCancel');
+        if (cancel && typeof cancel.onclick === 'function') cancel.click();
+      }
+    });
+
+    function exportHTML() {
+      if (editing) {
+        editing = false;
+        renderAll();
+      }
+
+      // 导出前临时切回主页模式，保证所有视图都渲染完整
+      subPageId = null;
+      currentView = 'main';
+      document.body.classList.remove('sub-page');
+      renderAll();
+
+      saveData();
+
+      document.body.classList.remove('sidebar-collapsed');
+
+      const clone = document.documentElement.cloneNode(true);
+
+      ['editorBar', 'pwModal', 'addModal', 'promptModal', 'appScript']
+        .forEach(id => {
+          const el = clone.querySelector('#' + id);
+          if (el) el.remove();
+        });
+
+      clone.querySelectorAll('.mini-btn, .add-section-btn, .side-add-section, .side-link-del')
+        .forEach(el => el.remove());
+
+      clone.querySelectorAll('[contenteditable]')
+        .forEach(el => el.removeAttribute('contenteditable'));
+
+      clone.querySelectorAll('[data-path]')
+        .forEach(el => el.removeAttribute('data-path'));
+
+      const body = clone.querySelector('body');
+      if (body) body.classList.remove('editing');
+
+      const script = document.createElement('script');
+      script.textContent = `
+        function getSubPageId() {
+          var hash = location.hash || '';
+          var m = hash.match(/^#sub\\/(.+)$/);
+          return m ? decodeURIComponent(m[1]) : null;
+        }
+        function openSubPage(id) {
+          var base = location.href.split('#')[0] || 'index.html';
+          var url = base + '#sub/' + encodeURIComponent(id);
+          history.pushState({ subId: id }, '', url);
+          window.scrollTo(0, 0);
+          initSubPage();
+        }
+        function goHome(sectionId) {
+          var base = location.href.split('#')[0] || 'index.html';
+          var url = base + (sectionId ? '#' + sectionId : '');
+          history.pushState(null, '', url);
+          initSubPage();
+          if (sectionId) {
+            setTimeout(function() {
+              var el = document.getElementById(sectionId);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          } else {
+            window.scrollTo(0, 0);
+          }
+        }
+        function goView(viewKey) {
+          var base = location.href.split('#')[0] || 'index.html';
+          var url = base + (viewKey === 'sub' ? '#view-sub' : '');
+          history.pushState(null, '', url);
+          initSubPage();
+          window.scrollTo(0, 0);
+        }
+        function switchView(target, noScroll) {
+          if (getSubPageId()) return;
+          document.querySelectorAll('.view').forEach(function(v) {
+            v.classList.remove('active');
+          });
+          var el = document.getElementById(target + 'View');
+          if (el) el.classList.add('active');
+          if (!noScroll) window.scrollTo(0, 0);
+          closeSidebar();
+        }
+        function goSection(viewKey, id) {
+          if (getSubPageId()) return;
+          var viewEl = document.getElementById(viewKey + 'View');
+          if (viewEl && !viewEl.classList.contains('active')) {
+            switchView(viewKey, true);
+          }
+          var el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          closeSidebar();
+        }
+        function isMobile() {
+          return window.matchMedia('(max-width: 900px)').matches;
+        }
+        function openSidebar() {
+          if (isMobile()) {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('backdrop').classList.add('open');
+          } else {
+            document.body.classList.remove('sidebar-collapsed');
+          }
+        }
+        function closeSidebar() {
+          var sb = document.getElementById('sidebar');
+          var bd = document.getElementById('backdrop');
+          if (sb) sb.classList.remove('open');
+          if (bd) bd.classList.remove('open');
+        }
+        function collapseSidebar() {
+          if (isMobile()) {
+            closeSidebar();
+          } else {
+            document.body.classList.add('sidebar-collapsed');
+          }
+        }
+        function initSubPage() {
+          var id = getSubPageId();
+          var container = document.getElementById('subPageView');
+          if (!container) return;
+          container.innerHTML = '';
+
+          if (!id) {
+            document.body.classList.remove('sub-page');
+            container.classList.remove('active');
+            document.querySelectorAll('.view').forEach(function(v) {
+              v.classList.remove('active');
+            });
+            var viewKey = location.hash === '#view-sub' ? 'sub' : 'main';
+            var targetView = document.getElementById(viewKey + 'View');
+            if (targetView) targetView.classList.add('active');
+            if (location.hash.indexOf('#s-') === 0) {
+              setTimeout(function() {
+                var el = document.getElementById(location.hash.slice(1));
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 120);
+            }
+            return;
+          }
+
+          document.body.classList.add('sub-page');
+          container.classList.add('active');
+
+          var back = document.createElement('a');
+          back.className = 'sub-page-back';
+          back.textContent = '← 返回主页';
+          back.href = 'javascript:void(0)';
+          back.onclick = function() { goHome(); };
+          container.appendChild(back);
+
+          var subView = document.getElementById('subView');
+          var target = subView ? subView.querySelector('#' + CSS.escape(id)) : null;
+
+          if (target) {
+            var node = target.cloneNode(true);
+            node.querySelectorAll('.mini-btn, .add-item, .add-section-btn, .side-link-del')
+              .forEach(function(el) { el.remove(); });
+            container.appendChild(node);
+          } else {
+            var p = document.createElement('p');
+            p.style.color = 'var(--muted)';
+            p.textContent = '栏目不存在或已被删除。';
+            container.appendChild(p);
+          }
+        }
+        window.addEventListener('popstate', function() { initSubPage(); });
+        window.addEventListener('resize', function() {
+          if (!isMobile()) closeSidebar();
+        });
+        initSubPage();
+        (function() {
+          var el = document.getElementById('run-time');
+          if (!el) return;
+          var parts = ${JSON.stringify(data.startDate || '2026-11-28')}
+            .split('-').map(Number);
+          var start = new Date(parts[0], parts[1] - 1, parts[2]);
+          var diff = new Date() - start;
+          if (diff < 0) { el.textContent = '尚未建站'; return; }
+          el.textContent = Math.floor(diff / 86400000) + ' 天';
+        })();
+      `;
+      clone.querySelector('body').appendChild(script);
+
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // 初始化
+    if (!subPageId && location.hash === '#view-sub') {
+      currentView = 'sub';
+    }
+
+    renderAll();
+
+    if (!subPageId && location.hash.startsWith('#s-')) {
+      setTimeout(() => {
+        const el = document.getElementById(location.hash.slice(1));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 200);
+    }
+  </script>
+</body>
+</html>
