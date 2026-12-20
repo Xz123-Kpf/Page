@@ -437,212 +437,6 @@
       text-underline-offset: 3px;
     }
 
-    /* ===== 点赞统计 ===== */
-    .like-bar {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-
-    .like-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font: inherit;
-      font-size: 14.5px;
-      font-weight: 600;
-      padding: 9px 18px;
-      color: var(--text);
-      background: transparent;
-      border: 1px solid var(--text);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
-    }
-
-    .like-btn:hover { background: rgba(0, 0, 0, 0.04); }
-    .like-btn:active { transform: scale(0.97); }
-
-    .like-btn .like-heart {
-      font-size: 15px;
-      line-height: 1;
-      transition: transform 0.18s ease;
-    }
-
-    .like-btn .like-count {
-      font-variant-numeric: tabular-nums;
-      padding-left: 8px;
-      border-left: 1px solid var(--line);
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .like-btn.liked {
-      background: var(--text);
-      border-color: var(--text);
-      color: #fff;
-    }
-
-    .like-btn.liked .like-heart { transform: scale(1.15); }
-    .like-btn.liked .like-count {
-      color: rgba(255, 255, 255, 0.9);
-      border-left-color: rgba(255, 255, 255, 0.35);
-    }
-
-    .like-note { font-size: 13px; color: var(--muted); }
-
-    /* ===== 留言墙 ===== */
-    .wall-form { margin-bottom: 8px; }
-
-    .wall-input,
-    .wall-textarea {
-      width: 100%;
-      padding: 9px 11px;
-      font: inherit;
-      font-size: 14.5px;
-      color: var(--text);
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      resize: vertical;
-    }
-
-    .wall-input { margin-bottom: 8px; }
-    .wall-textarea { display: block; line-height: 1.7; }
-
-    .wall-input:focus,
-    .wall-textarea:focus { outline: none; border-color: var(--text); }
-
-    .wall-form-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .wall-hint { font-size: 12px; color: var(--muted); }
-
-    .wall-submit {
-      font: inherit;
-      font-size: 13.5px;
-      line-height: 1.4;
-      padding: 6px 14px;
-      border: 1px solid var(--text);
-      border-radius: 999px;
-      background: var(--text);
-      color: #fff;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: opacity 0.18s ease, transform 0.12s ease;
-    }
-
-    .wall-submit:hover { opacity: 0.85; }
-    .wall-submit:active { transform: scale(0.97); }
-    .wall-submit:disabled { opacity: 0.55; cursor: default; }
-
-    .wall-list { list-style: none; margin: 20px 0 0; padding: 0; }
-
-    .wall-item {
-      padding: 14px 0;
-      border-top: 1px solid var(--line);
-      animation: wallIn 0.22s ease;
-    }
-
-    .wall-item:last-child { border-bottom: 1px solid var(--line); }
-
-    @keyframes wallIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .wall-meta {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 4px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .wall-author {
-      color: var(--text);
-      font-weight: 600;
-      font-size: 14px;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .wall-time {
-      color: var(--muted);
-      font-size: 12.5px;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .wall-text {
-      margin: 0;
-      font-size: 15.5px;
-      color: var(--text);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .wall-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .wall-act {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font: inherit;
-      font-size: 12.5px;
-      line-height: 1;
-      padding: 4px 10px;
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-    }
-
-    .wall-act:hover {
-      border-color: var(--text);
-      color: var(--text);
-    }
-
-    .wall-act:active { transform: scale(0.96); }
-    .wall-act:disabled { opacity: 0.55; cursor: default; }
-
-    .wall-act.liked {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-      font-weight: 600;
-    }
-
-    .wall-empty {
-      margin: 20px 0 0;
-      padding: 20px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
     footer {
       margin-top: 56px;
       padding-top: 24px;
@@ -840,10 +634,6 @@
 
       footer { margin-top: 40px; font-size: 12px; }
 
-      .like-bar { padding: 14px 16px; gap: 10px; }
-      .like-btn { font-size: 13.5px; padding: 8px 15px; }
-      .wall-text { font-size: 15px; }
-      .wall-meta { flex-wrap: wrap; gap: 4px 10px; }
 
       #editorBar {
         bottom: 10px;
@@ -877,7 +667,6 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .sidebar { transition: none; }
-      .wall-item { animation: none; }
     }
   </style>
 </head>
@@ -897,8 +686,6 @@
             <div class="side-link-row"><a class="side-link" onclick="goSection('main','s-intro')">简介</a></div>
             <div class="side-link-row"><a class="side-link" onclick="goSection('main','s-updates')">动态更新</a></div>
             <div class="side-link-row"><a class="side-link" onclick="goSection('main','s-links')">相关链接</a></div>
-            <div class="side-link-row"><a class="side-link" onclick="goSection('main','s-like')">点赞统计</a></div>
-            <div class="side-link-row"><a class="side-link" onclick="goSection('main','s-wall')">留言墙</a></div>
 
             <a class="side-view-title" onclick="switchView('sub', true)">其他内容</a>
             <div class="side-link-row"><a class="side-link" onclick="openSubPage('s-about')">关于我</a></div>
@@ -952,35 +739,6 @@
             <p class="muted editable-area">QQ：3108179914</p>
           </section>
 
-          <!-- ===== 点赞统计 ===== -->
-          <section class="section" id="s-like">
-            <div class="section-head"><p class="label">点赞统计</p></div>
-            <div class="like-bar">
-              <button class="like-btn" id="likeBtn" type="button" aria-pressed="false">
-                <span class="like-heart">♥</span>
-                <span class="like-label">点赞</span>
-                <span class="like-count" id="likeCount">0</span>
-              </button>
-              <span class="like-note" id="likeNote">喜欢这个页面就点个赞</span>
-            </div>
-          </section>
-
-          <!-- ===== 留言墙 ===== -->
-          <section class="section" id="s-wall">
-            <div class="section-head"><p class="label">留言墙</p></div>
-
-            <form class="wall-form" id="wallForm" autocomplete="off">
-              <input class="wall-input" id="wallName" type="text" maxlength="20" placeholder="昵称（可留空，默认匿名）">
-              <textarea class="wall-textarea" id="wallText" maxlength="200" rows="3" placeholder="说点什么吧……（最多 200 字）" required></textarea>
-              <div class="wall-form-foot">
-                <span class="wall-hint" id="wallHint">留言所有人可见</span>
-                <button class="wall-submit" type="submit">发布</button>
-              </div>
-            </form>
-
-            <ul class="wall-list" id="wallList"></ul>
-            <p class="wall-empty" id="wallEmpty">还没有留言，来做第一个吧。</p>
-          </section>
         </div>
 
         <div id="subView" class="view">
@@ -1426,7 +1184,6 @@
         };
 
         document.querySelectorAll('#mainView > .section').forEach(function (sec) {
-          if (sec.id === 's-like' || sec.id === 's-wall') return;
           state.mainSections.push({ id: sec.id, html: sec.outerHTML });
         });
 
@@ -1490,10 +1247,8 @@
 
         if (Array.isArray(state.mainSections)) {
           var mainView = document.getElementById('mainView');
-          var likeSec = document.getElementById('s-like');
           if (mainView) {
             mainView.querySelectorAll(':scope > .section').forEach(function (sec) {
-              if (sec.id === 's-like' || sec.id === 's-wall') return;
               sec.remove();
             });
             state.mainSections.forEach(function (item) {
@@ -1501,8 +1256,7 @@
               temp.innerHTML = item.html;
               var node = temp.firstElementChild;
               if (!node) return;
-              if (likeSec) mainView.insertBefore(node, likeSec);
-              else mainView.appendChild(node);
+              mainView.appendChild(node);
             });
           }
         }
@@ -1588,11 +1342,7 @@
 
         if (viewKey === 'main') {
           var mainView = document.getElementById('mainView');
-          var likeSec = document.getElementById('s-like');
-          if (mainView) {
-            if (likeSec) mainView.insertBefore(sec, likeSec);
-            else mainView.appendChild(sec);
-          }
+          if (mainView) { mainView.appendChild(sec); }
         } else if (viewKey === 'sub') {
           var subView = document.getElementById('subView');
           if (subView) subView.appendChild(sec);
@@ -2054,363 +1804,5 @@
     })();
   </script>
 
-  <!-- ===== 云端留言墙 + 评论点赞 + 发布时间 ===== -->
-  <script>
-    (function () {
-      'use strict';
-
-      var ENV_ID = 'https://silly-fudge-898aaf.netlify.app/.netlify/functions/twikoo';
-      var PAGE_PATH = location.pathname || '/';
-      var PAGE_LIKE_URL = PAGE_PATH + '#__page_like__';
-
-      var likedKey = 'gfay-comment-liked-v1';
-      var pageLikedKey = 'gfay-page-liked-v1';
-      var nameKey = 'gfay-wall-name-v1';
-      var MAX_NAME = 20;
-      var MAX_TEXT = 200;
-
-      function loadMap(key) {
-        try {
-          var raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : {};
-        } catch (e) { return {}; }
-      }
-
-      function saveMap(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-      }
-
-      function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
-      function formatTime(ts) {
-        if (!ts) return '';
-        var d = new Date(Number(ts));
-        if (isNaN(d.getTime())) {
-          d = new Date(ts);
-          if (isNaN(d.getTime())) return '';
-        }
-        return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) +
-          ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-      }
-
-      function stripHtml(html) {
-        if (!html) return '';
-        var tmp = document.createElement('div');
-        tmp.innerHTML = String(html);
-        return (tmp.textContent || tmp.innerText || '').trim();
-      }
-
-      function getCommentId(item) {
-        return item && (item.id || item._id) || '';
-      }
-
-      function getCommentTime(item) {
-        if (!item) return 0;
-        return Number(item.created || item.time || item.createdAt || 0);
-      }
-
-      async function rpc(payload) {
-        var res = await fetch(ENV_ID, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        var text = await res.text();
-        var json = null;
-        try { json = JSON.parse(text); } catch (e) {}
-        if (!res.ok) {
-          throw new Error((json && json.message) || ('请求失败 ' + res.status));
-        }
-        if (json && typeof json.code === 'number' && json.code !== 0) {
-          throw new Error(json.message || '云端返回错误');
-        }
-        return json;
-      }
-
-      function extractList(json) {
-        if (!json) return [];
-        if (Array.isArray(json)) return json;
-        if (Array.isArray(json.data)) return json.data;
-        if (json.data && Array.isArray(json.data.data)) return json.data.data;
-        return [];
-      }
-
-      async function getCommentsByUrl(url) {
-        var json = await rpc({
-          event: 'COMMENT_GET',
-          url: url,
-          pageSize: 100,
-          includeReply: false
-        });
-        return extractList(json).filter(function (item) {
-          return item && !item.isSpam;
-        });
-      }
-
-      async function likeComment(id, like) {
-        return rpc({
-          event: 'COMMENT_LIKE',
-          id: id,
-          like: !!like
-        });
-      }
-
-      /* ================= 页面点赞统计 ================= */
-      var likeBtn = document.getElementById('likeBtn');
-      var likeCountEl = document.getElementById('likeCount');
-      var likeLabelEl = likeBtn ? likeBtn.querySelector('.like-label') : null;
-      var likeNoteEl = document.getElementById('likeNote');
-
-      var pageLikeComment = null;
-      var pageLikedMap = loadMap(pageLikedKey);
-      var pageLiked = !!pageLikedMap[PAGE_PATH];
-
-      function paintPageLike() {
-        var count = pageLikeComment ? Number(pageLikeComment.like || 0) : 0;
-        if (likeCountEl) likeCountEl.textContent = String(count);
-        if (likeBtn) {
-          likeBtn.classList.toggle('liked', pageLiked);
-          likeBtn.setAttribute('aria-pressed', pageLiked ? 'true' : 'false');
-        }
-        if (likeLabelEl) likeLabelEl.textContent = pageLiked ? '已赞' : '点赞';
-        if (likeNoteEl) {
-          likeNoteEl.textContent = pageLiked
-            ? '感谢你的点赞 ♥'
-            : '喜欢这个页面就点个赞';
-        }
-      }
-
-      async function loadPageLike() {
-        try {
-          var list = await getCommentsByUrl(PAGE_LIKE_URL);
-          pageLikeComment = list[0] || null;
-          paintPageLike();
-        } catch (e) {
-          console.warn('页面点赞读取失败', e);
-        }
-      }
-
-      if (likeBtn) {
-        likeBtn.addEventListener('click', async function () {
-          if (likeBtn.disabled) return;
-          likeBtn.disabled = true;
-          try {
-            if (!pageLikeComment) {
-              await rpc({
-                event: 'COMMENT_SUBMIT',
-                comment: {
-                  nick: '页面点赞',
-                  mail: 'anonymous@local.dev',
-                  link: '',
-                  ua: navigator.userAgent,
-                  url: PAGE_LIKE_URL,
-                  href: location.href + '#__page_like__',
-                  comment: 'page-like',
-                  pid: '',
-                  rid: '',
-                  like: 0,
-                  time: Date.now()
-                }
-              });
-              var list = await getCommentsByUrl(PAGE_LIKE_URL);
-              pageLikeComment = list[0] || null;
-            }
-
-            if (!pageLikeComment) throw new Error('点赞初始化失败');
-
-            var nextLiked = !pageLiked;
-            await likeComment(getCommentId(pageLikeComment), nextLiked);
-
-            pageLiked = nextLiked;
-            pageLikeComment.like = Math.max(
-              0,
-              Number(pageLikeComment.like || 0) + (nextLiked ? 1 : -1)
-            );
-            pageLikedMap[PAGE_PATH] = pageLiked;
-            saveMap(pageLikedKey, pageLikedMap);
-            paintPageLike();
-          } catch (e) {
-            alert('点赞失败：' + (e.message || '请稍后再试'));
-          } finally {
-            likeBtn.disabled = false;
-          }
-        });
-      }
-
-      /* ================= 留言墙 ================= */
-      var wallForm = document.getElementById('wallForm');
-      var wallListEl = document.getElementById('wallList');
-      var wallEmptyEl = document.getElementById('wallEmpty');
-      var wallNameEl = document.getElementById('wallName');
-      var wallTextEl = document.getElementById('wallText');
-      var wallHintEl = document.getElementById('wallHint');
-
-      var likedCommentsMap = loadMap(likedKey);
-      var hintTimer = null;
-      var defaultHint = '留言所有人可见';
-
-      function setHint(msg) {
-        if (!wallHintEl) return;
-        wallHintEl.textContent = msg;
-        clearTimeout(hintTimer);
-        hintTimer = setTimeout(function () {
-          wallHintEl.textContent = defaultHint;
-        }, 3000);
-      }
-
-      function paintCommentLike(btn, item) {
-        var isLiked = !!likedCommentsMap[getCommentId(item)];
-        btn.classList.toggle('liked', isLiked);
-        btn.textContent = '♥ ' + Number(item.like || 0);
-        btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
-      }
-
-      function buildCommentItem(item) {
-        var li = document.createElement('li');
-        li.className = 'wall-item';
-        li.dataset.id = getCommentId(item);
-
-        var meta = document.createElement('div');
-        meta.className = 'wall-meta';
-
-        var author = document.createElement('span');
-        author.className = 'wall-author';
-        author.textContent = item.nick || '匿名';
-        meta.appendChild(author);
-
-        var time = document.createElement('span');
-        time.className = 'wall-time';
-        time.textContent = formatTime(getCommentTime(item));
-        meta.appendChild(time);
-
-        li.appendChild(meta);
-
-        var rawText = item.commentText != null ? item.commentText : stripHtml(item.comment);
-        var text = document.createElement('p');
-        text.className = 'wall-text';
-        text.textContent = rawText || '';
-        li.appendChild(text);
-
-        var actions = document.createElement('div');
-        actions.className = 'wall-actions';
-
-        var likeEl = document.createElement('button');
-        likeEl.type = 'button';
-        likeEl.className = 'wall-act';
-        paintCommentLike(likeEl, item);
-
-        likeEl.addEventListener('click', async function () {
-          if (likeEl.disabled) return;
-          likeEl.disabled = true;
-
-          var id = getCommentId(item);
-          var nextLiked = !likedCommentsMap[id];
-
-          try {
-            await likeComment(id, nextLiked);
-
-            item.like = Math.max(0, Number(item.like || 0) + (nextLiked ? 1 : -1));
-            likedCommentsMap[id] = nextLiked;
-            saveMap(likedKey, likedCommentsMap);
-
-            paintCommentLike(likeEl, item);
-          } catch (e) {
-            setHint('点赞失败：' + (e.message || '请稍后再试'));
-          } finally {
-            likeEl.disabled = false;
-          }
-        });
-
-        actions.appendChild(likeEl);
-        li.appendChild(actions);
-        return li;
-      }
-
-      async function renderWall() {
-        if (!wallListEl) return;
-        try {
-          var list = await getCommentsByUrl(PAGE_PATH);
-          list.sort(function (a, b) {
-            return getCommentTime(b) - getCommentTime(a);
-          });
-
-          wallListEl.textContent = '';
-          if (wallEmptyEl) {
-            wallEmptyEl.hidden = list.length > 0;
-            wallEmptyEl.textContent = '还没有留言，来做第一个吧。';
-          }
-
-          list.forEach(function (item) {
-            wallListEl.appendChild(buildCommentItem(item));
-          });
-        } catch (e) {
-          if (wallEmptyEl) {
-            wallEmptyEl.hidden = false;
-            wallEmptyEl.textContent = '留言加载失败，请稍后刷新。';
-          }
-          setHint('加载失败：' + (e.message || '请稍后再试'));
-        }
-      }
-
-      if (wallForm && wallTextEl) {
-        var savedName = '';
-        try { savedName = localStorage.getItem(nameKey) || ''; } catch (e) {}
-        if (wallNameEl && savedName) wallNameEl.value = savedName;
-
-        wallForm.addEventListener('submit', async function (e) {
-          e.preventDefault();
-
-          var text = (wallTextEl.value || '').trim();
-          var name = wallNameEl ? (wallNameEl.value || '').trim().slice(0, MAX_NAME) : '';
-
-          if (!text) {
-            setHint('留言内容不能为空');
-            wallTextEl.focus();
-            return;
-          }
-          if (text.length > MAX_TEXT) {
-            setHint('留言最多 ' + MAX_TEXT + ' 字');
-            return;
-          }
-
-          var submitBtn = wallForm.querySelector('.wall-submit');
-          if (submitBtn) submitBtn.disabled = true;
-
-          try {
-            await rpc({
-              event: 'COMMENT_SUBMIT',
-              comment: {
-                nick: name || '匿名',
-                mail: 'anonymous@local.dev',
-                link: '',
-                ua: navigator.userAgent,
-                url: PAGE_PATH,
-                href: location.href,
-                comment: text,
-                pid: '',
-                rid: '',
-                like: 0,
-                time: Date.now()
-              }
-            });
-
-            wallTextEl.value = '';
-            if (wallNameEl && name) {
-              try { localStorage.setItem(nameKey, name); } catch (err) {}
-            }
-            setHint('留言已发布 ✓');
-            await renderWall();
-          } catch (err) {
-            setHint('发布失败：' + (err.message || '请稍后再试'));
-          } finally {
-            if (submitBtn) submitBtn.disabled = false;
-          }
-        });
-      }
-
-      loadPageLike();
-      renderWall();
-    })();
-  </script>
 </body>
 </html>
