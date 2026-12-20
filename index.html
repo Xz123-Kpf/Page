@@ -1,42 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN" style="--banner-image: url(&quot;https://beeimg.us.ci/temp/189b13b97bbebda9d66a4ea2c3e72083.jpg&quot;);" data-immersive-translate-page-theme="light"><head>
+<html lang="zh-CN">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>孤风暗影的主页</title>
   <link rel="icon" href="https://beeimg.us.ci/temp/f59286aaf9b4bb9e8abc69922b492062.png" type="image/jpeg">
-
-  <!--
-  ============================================================
-  页面总览
-  ============================================================
-  进入编辑：
-    连续点击【左侧导航栏顶部头像】3 次（1.2 秒内），
-    输入密码 xiaozeng123，进入编辑模式。
-
-  子网页：
-    点击导航栏「其他内容」下的栏目，当前页面切换到子网页
-    （不新开标签页）。子网页保留左侧导航栏、横幅和页脚。
-    地址示例：
-      index.html#sub/s-about
-      index.html#sub/s-work
-
-  编辑模式：
-    - 直接点文字修改标题、正文、日期、链接文字、页脚
-    - 正文栏目标题右侧「删除栏目」
-    - 左侧导航栏每个栏目右侧「×」也可删除栏目
-    - 正文底部和侧边栏都有「+ 添加栏目」
-    - 时间列表 / 链接列表可添加条目、删除条目、改链接
-    - 底部工具栏：完成 / 导出 / 重置
-
-  数据：
-    保存在浏览器 localStorage，键名 gfay-page-data-v2。
-    换设备或清缓存不会带过去，要永久保存请点「导出」。
-
-  密码：
-    在下方 <script id="appScript"> 中搜索：
-      const EDIT_PASSWORD = 'xiaozeng123';
-  ============================================================
-  -->
 
   <style>
     :root {
@@ -218,11 +186,7 @@
     }
 
     .side-link:hover { color: var(--text); }
-
-    .side-link.active {
-      color: var(--text);
-      font-weight: 600;
-    }
+    .side-link.active { color: var(--text); font-weight: 600; }
 
     .side-link-del {
       font: inherit;
@@ -472,6 +436,11 @@
       color: var(--muted);
       font-size: 14.5px;
       margin-top: 16px;
+    }
+
+    /* ===== Twikoo 留言墙容器 ===== */
+    #twikoo-comments {
+      min-height: 120px;
     }
 
     footer {
@@ -729,7 +698,7 @@
     }
   </style>
 </head>
-<body class="">
+<body>
 
   <div class="layout">
     <aside class="sidebar" id="sidebar">
@@ -740,7 +709,17 @@
           <button class="side-close" onclick="collapseSidebar()" aria-label="收起导航">×</button>
         </div>
         <nav class="side-nav">
-          <div id="sideSections"><a class="side-view-title active" onclick="switchView('main', true)">主页</a><div class="side-link-row"><a class="side-link" onclick="goSection('main','s-intro')">简介</a></div><div class="side-link-row"><a class="side-link" onclick="goSection('main','s-updates')">动态更新</a></div><div class="side-link-row"><a class="side-link" onclick="goSection('main','s-links')">相关链接</a></div><a class="side-view-title" onclick="switchView('sub', true)">其他内容</a><div class="side-link-row"><a class="side-link" onclick="openSubPage('s-about')">关于我</a></div><div class="side-link-row"><a class="side-link" onclick="openSubPage('s-work')">工作记录</a></div></div>
+          <div id="sideSections">
+            <a class="side-view-title active" onclick="switchView('main', true)">主页</a>
+            <div class="side-link-row"><a class="side-link" onclick="goSection('main','s-intro')">简介</a></div>
+            <div class="side-link-row"><a class="side-link" onclick="goSection('main','s-updates')">动态更新</a></div>
+            <div class="side-link-row"><a class="side-link" onclick="goSection('main','s-links')">相关链接</a></div>
+            <div class="side-link-row"><a class="side-link" onclick="goSection('main','s-wall')">留言墙</a></div>
+
+            <a class="side-view-title" onclick="switchView('sub', true)">其他内容</a>
+            <div class="side-link-row"><a class="side-link" onclick="openSubPage('s-about')">关于我</a></div>
+            <div class="side-link-row"><a class="side-link" onclick="openSubPage('s-work')">工作记录</a></div>
+          </div>
         </nav>
       </div>
     </aside>
@@ -763,8 +742,53 @@
       </header>
 
       <main class="page">
-        <div id="mainView" class="view active"><section class="section" id="s-intro"><div class="section-head"><p class="label">简介</p></div><div class="content"><p>隶属于高一3班后勤保障小组，常解决关于班级计算机问题，喜欢探讨关于计算机的相关知识，希望更多的人学会使用计算机并在其中获得乐趣。</p></div></section><section class="section" id="s-updates"><div class="section-head"><p class="label">动态更新</p></div><ul class="list"><li><span class="date">2026.12.09</span><span class="item-text">再一次修复了冰点还原的问题</span></li><li><span class="date">2026.11.18</span><span class="item-text">修复了电脑重启之后会删除桌面文件的问题。</span></li></ul></section><section class="section" id="s-links"><div class="section-head"><p class="label">相关链接</p></div><ul class="list"><li><a class="item-text" href="https://space.bilibili.com/3546639279065093" target="_blank" rel="noopener">B站</a></li><li><a class="item-text" href="https://share.feijipan.com/s/njyCL35l" target="_blank" rel="noopener">网盘资源</a></li></ul><p class="muted">QQ：3108179914</p></section></div>
-        <div id="subView" class="view"><section class="section" id="s-about"><div class="section-head"><p class="label">关于我</p></div><div class="content"><p>常驻游戏有暗区突围和我的世界，不过更多的是探讨有关计算机的问题，拥有多年相关实践经验，当然大胆的勇气也是必不可少的。</p></div></section><section class="section" id="s-work"><div class="section-head"><p class="label">工作记录</p></div><div class="content"><p>本学期总共解决了两次关于冰点还原的问题，尤其是第二次，耗时 2 天左右才解决，浪费了我不少时间和精力，还好最后的结果还算是人意的。我大致探访了其他班级的情况，发现还是我唯一解决了关于冰点还原导致电脑“格式化”的问题，说起来还是有一点小骄傲的，haha...</p></div></section></div>
+        <div id="mainView" class="view active">
+          <section class="section" id="s-intro">
+            <div class="section-head"><p class="label">简介</p></div>
+            <div class="content">
+              <p>隶属于高一3班后勤保障小组，常解决关于班级计算机问题，喜欢探讨关于计算机的相关知识，希望更多的人学会使用计算机并在其中获得乐趣。</p>
+            </div>
+          </section>
+
+          <section class="section" id="s-updates">
+            <div class="section-head"><p class="label">动态更新</p></div>
+            <ul class="list">
+              <li><span class="date">2026.12.09</span><span class="item-text">再一次修复了冰点还原的问题</span></li>
+              <li><span class="date">2026.11.18</span><span class="item-text">修复了电脑重启之后会删除桌面文件的问题。</span></li>
+            </ul>
+          </section>
+
+          <section class="section" id="s-links">
+            <div class="section-head"><p class="label">相关链接</p></div>
+            <ul class="list">
+              <li><a class="item-text" href="https://space.bilibili.com/3546639279065093" target="_blank" rel="noopener">B站</a></li>
+              <li><a class="item-text" href="https://share.feijipan.com/s/njyCL35l" target="_blank" rel="noopener">网盘资源</a></li>
+            </ul>
+            <p class="muted">QQ：3108179914</p>
+          </section>
+
+          <!-- ===== 留言墙（Twikoo） ===== -->
+          <section class="section" id="s-wall">
+            <div class="section-head"><p class="label">留言与点赞</p></div>
+            <div id="twikoo-comments"></div>
+          </section>
+        </div>
+
+        <div id="subView" class="view">
+          <section class="section" id="s-about">
+            <div class="section-head"><p class="label">关于我</p></div>
+            <div class="content">
+              <p>常驻游戏有暗区突围和我的世界，不过更多的是探讨有关计算机的问题，拥有多年相关实践经验，当然大胆的勇气也是必不可少的。</p>
+            </div>
+          </section>
+          <section class="section" id="s-work">
+            <div class="section-head"><p class="label">工作记录</p></div>
+            <div class="content">
+              <p>本学期总共解决了两次关于冰点还原的问题，尤其是第二次，耗时 2 天左右才解决，浪费了我不少时间和精力，还好最后的结果还算是人意的。我大致探访了其他班级的情况，发现还是我唯一解决了关于冰点还原导致电脑“格式化”的问题，说起来还是有一点小骄傲的，haha...</p>
+            </div>
+          </section>
+        </div>
+
         <div id="subPageView" class="view"></div>
 
         <footer>
@@ -777,156 +801,163 @@
     </div>
   </div>
 
-  
-
-  
-
-  
-
-  
-
-  
-
-<script>
-        function getSubPageId() {
-          var hash = location.hash || '';
-          var m = hash.match(/^#sub\/(.+)$/);
-          return m ? decodeURIComponent(m[1]) : null;
-        }
-        function openSubPage(id) {
-          var base = location.href.split('#')[0] || 'index.html';
-          var url = base + '#sub/' + encodeURIComponent(id);
-          history.pushState({ subId: id }, '', url);
-          window.scrollTo(0, 0);
-          initSubPage();
-        }
-        function goHome(sectionId) {
-          var base = location.href.split('#')[0] || 'index.html';
-          var url = base + (sectionId ? '#' + sectionId : '');
-          history.pushState(null, '', url);
-          initSubPage();
-          if (sectionId) {
-            setTimeout(function() {
-              var el = document.getElementById(sectionId);
-              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 60);
-          } else {
-            window.scrollTo(0, 0);
-          }
-        }
-        function goView(viewKey) {
-          var base = location.href.split('#')[0] || 'index.html';
-          var url = base + (viewKey === 'sub' ? '#view-sub' : '');
-          history.pushState(null, '', url);
-          initSubPage();
-          window.scrollTo(0, 0);
-        }
-        function switchView(target, noScroll) {
-          if (getSubPageId()) return;
-          document.querySelectorAll('.view').forEach(function(v) {
-            v.classList.remove('active');
-          });
-          var el = document.getElementById(target + 'View');
-          if (el) el.classList.add('active');
-          if (!noScroll) window.scrollTo(0, 0);
-          closeSidebar();
-        }
-        function goSection(viewKey, id) {
-          if (getSubPageId()) return;
-          var viewEl = document.getElementById(viewKey + 'View');
-          if (viewEl && !viewEl.classList.contains('active')) {
-            switchView(viewKey, true);
-          }
-          var el = document.getElementById(id);
+  <!-- 原有页面脚本 -->
+  <script>
+    function getSubPageId() {
+      var hash = location.hash || '';
+      var m = hash.match(/^#sub\/(.+)$/);
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+    function openSubPage(id) {
+      var base = location.href.split('#')[0] || 'index.html';
+      var url = base + '#sub/' + encodeURIComponent(id);
+      history.pushState({ subId: id }, '', url);
+      window.scrollTo(0, 0);
+      initSubPage();
+    }
+    function goHome(sectionId) {
+      var base = location.href.split('#')[0] || 'index.html';
+      var url = base + (sectionId ? '#' + sectionId : '');
+      history.pushState(null, '', url);
+      initSubPage();
+      if (sectionId) {
+        setTimeout(function() {
+          var el = document.getElementById(sectionId);
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          closeSidebar();
-        }
-        function isMobile() {
-          return window.matchMedia('(max-width: 900px)').matches;
-        }
-        function openSidebar() {
-          if (isMobile()) {
-            document.getElementById('sidebar').classList.add('open');
-            document.getElementById('backdrop').classList.add('open');
-          } else {
-            document.body.classList.remove('sidebar-collapsed');
-          }
-        }
-        function closeSidebar() {
-          var sb = document.getElementById('sidebar');
-          var bd = document.getElementById('backdrop');
-          if (sb) sb.classList.remove('open');
-          if (bd) bd.classList.remove('open');
-        }
-        function collapseSidebar() {
-          if (isMobile()) {
-            closeSidebar();
-          } else {
-            document.body.classList.add('sidebar-collapsed');
-          }
-        }
-        function initSubPage() {
-          var id = getSubPageId();
-          var container = document.getElementById('subPageView');
-          if (!container) return;
-          container.innerHTML = '';
+        }, 60);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+    function goView(viewKey) {
+      var base = location.href.split('#')[0] || 'index.html';
+      var url = base + (viewKey === 'sub' ? '#view-sub' : '');
+      history.pushState(null, '', url);
+      initSubPage();
+      window.scrollTo(0, 0);
+    }
+    function switchView(target, noScroll) {
+      if (getSubPageId()) return;
+      document.querySelectorAll('.view').forEach(function(v) {
+        v.classList.remove('active');
+      });
+      var el = document.getElementById(target + 'View');
+      if (el) el.classList.add('active');
+      if (!noScroll) window.scrollTo(0, 0);
+      closeSidebar();
+    }
+    function goSection(viewKey, id) {
+      if (getSubPageId()) return;
+      var viewEl = document.getElementById(viewKey + 'View');
+      if (viewEl && !viewEl.classList.contains('active')) {
+        switchView(viewKey, true);
+      }
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      closeSidebar();
+    }
+    function isMobile() {
+      return window.matchMedia('(max-width: 900px)').matches;
+    }
+    function openSidebar() {
+      if (isMobile()) {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('backdrop').classList.add('open');
+      } else {
+        document.body.classList.remove('sidebar-collapsed');
+      }
+    }
+    function closeSidebar() {
+      var sb = document.getElementById('sidebar');
+      var bd = document.getElementById('backdrop');
+      if (sb) sb.classList.remove('open');
+      if (bd) bd.classList.remove('open');
+    }
+    function collapseSidebar() {
+      if (isMobile()) {
+        closeSidebar();
+      } else {
+        document.body.classList.add('sidebar-collapsed');
+      }
+    }
+    function initSubPage() {
+      var id = getSubPageId();
+      var container = document.getElementById('subPageView');
+      if (!container) return;
+      container.innerHTML = '';
 
-          if (!id) {
-            document.body.classList.remove('sub-page');
-            container.classList.remove('active');
-            document.querySelectorAll('.view').forEach(function(v) {
-              v.classList.remove('active');
-            });
-            var viewKey = location.hash === '#view-sub' ? 'sub' : 'main';
-            var targetView = document.getElementById(viewKey + 'View');
-            if (targetView) targetView.classList.add('active');
-            if (location.hash.indexOf('#s-') === 0) {
-              setTimeout(function() {
-                var el = document.getElementById(location.hash.slice(1));
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }, 120);
-            }
-            return;
-          }
-
-          document.body.classList.add('sub-page');
-          container.classList.add('active');
-
-          var back = document.createElement('a');
-          back.className = 'sub-page-back';
-          back.textContent = '← 返回主页';
-          back.href = 'javascript:void(0)';
-          back.onclick = function() { goHome(); };
-          container.appendChild(back);
-
-          var subView = document.getElementById('subView');
-          var target = subView ? subView.querySelector('#' + CSS.escape(id)) : null;
-
-          if (target) {
-            var node = target.cloneNode(true);
-            node.querySelectorAll('.mini-btn, .add-item, .add-section-btn, .side-link-del')
-              .forEach(function(el) { el.remove(); });
-            container.appendChild(node);
-          } else {
-            var p = document.createElement('p');
-            p.style.color = 'var(--muted)';
-            p.textContent = '栏目不存在或已被删除。';
-            container.appendChild(p);
-          }
-        }
-        window.addEventListener('popstate', function() { initSubPage(); });
-        window.addEventListener('resize', function() {
-          if (!isMobile()) closeSidebar();
+      if (!id) {
+        document.body.classList.remove('sub-page');
+        container.classList.remove('active');
+        document.querySelectorAll('.view').forEach(function(v) {
+          v.classList.remove('active');
         });
-        initSubPage();
-        (function() {
-          var el = document.getElementById('run-time');
-          if (!el) return;
-          var parts = "2026-11-28"
-            .split('-').map(Number);
-          var start = new Date(parts[0], parts[1] - 1, parts[2]);
-          var diff = new Date() - start;
-          if (diff < 0) { el.textContent = '尚未建站'; return; }
-          el.textContent = Math.floor(diff / 86400000) + ' 天';
-        })();
-      </script></body><div id="immersive-translate-popup" style="all: initial"></div></html>
+        var viewKey = location.hash === '#view-sub' ? 'sub' : 'main';
+        var targetView = document.getElementById(viewKey + 'View');
+        if (targetView) targetView.classList.add('active');
+        if (location.hash.indexOf('#s-') === 0) {
+          setTimeout(function() {
+            var el = document.getElementById(location.hash.slice(1));
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 120);
+        }
+        return;
+      }
+
+      document.body.classList.add('sub-page');
+      container.classList.add('active');
+
+      var back = document.createElement('a');
+      back.className = 'sub-page-back';
+      back.textContent = '← 返回主页';
+      back.href = 'javascript:void(0)';
+      back.onclick = function() { goHome(); };
+      container.appendChild(back);
+
+      var subView = document.getElementById('subView');
+      var target = subView ? subView.querySelector('#' + CSS.escape(id)) : null;
+
+      if (target) {
+        var node = target.cloneNode(true);
+        node.querySelectorAll('.mini-btn, .add-item, .add-section-btn, .side-link-del')
+          .forEach(function(el) { el.remove(); });
+        container.appendChild(node);
+      } else {
+        var p = document.createElement('p');
+        p.style.color = 'var(--muted)';
+        p.textContent = '栏目不存在或已被删除。';
+        container.appendChild(p);
+      }
+    }
+    window.addEventListener('popstate', function() { initSubPage(); });
+    window.addEventListener('resize', function() {
+      if (!isMobile()) closeSidebar();
+    });
+    initSubPage();
+
+    (function() {
+      var el = document.getElementById('run-time');
+      if (!el) return;
+      var parts = "2026-11-28".split('-').map(Number);
+      var start = new Date(parts[0], parts[1] - 1, parts[2]);
+      var diff = new Date() - start;
+      if (diff < 0) { el.textContent = '尚未建站'; return; }
+      el.textContent = Math.floor(diff / 86400000) + ' 天';
+    })();
+  </script>
+
+  <!-- ===== Twikoo 留言墙脚本 ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.45/dist/twikoo.min.js"></script>
+  <script>
+    twikoo.init({
+      // 把这里的地址换成你从 GitHub 重新导入 Netlify 后得到的新域名
+      // 注意末尾必须保留 /.netlify/functions/twikoo
+      envId: 'https://silly-fudge-898aaf.netlify.app/.netlify/functions/twikoo',
+      el: '#twikoo-comments',
+      lang: 'zh-CN'
+    }).catch(function (err) {
+      console.error('Twikoo 初始化失败：', err);
+    });
+  </script>
+</body>
+</html>
