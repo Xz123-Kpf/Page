@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>孤风暗影的主页</title>
-  <link rel="icon" href="/images/1.ico" type="images/jpeg">
+  <link rel="icon" href="/images/1.ico" type="image/x-icon">
 
   <style>
     :root {
@@ -772,7 +772,8 @@
     <button class="mini-btn" type="button" id="btnInsertImage">插入图片</button>
     <button class="mini-btn" type="button" id="btnInsertLink">插入链接</button>
     <button class="mini-btn primary" type="button" id="btnFinishEdit">完成</button>
-    <button class="mini-btn" type="button" id="btnExport">导出</button>
+    <button class="mini-btn" type="button" id="btnExport">导出HTML</button>
+    <button class="mini-btn" type="button" id="btnExportJson">导出JSON</button>
     <button class="mini-btn danger" type="button" id="btnReset">重置</button>
   </div>
 
@@ -998,6 +999,7 @@
       var btnInsertLink = document.getElementById('btnInsertLink');
       var btnFinishEdit = document.getElementById('btnFinishEdit');
       var btnExport = document.getElementById('btnExport');
+      var btnExportJson = document.getElementById('btnExportJson');
       var btnReset = document.getElementById('btnReset');
       var btnAddBigNav = document.getElementById('btnAddBigNav');
 
@@ -1780,7 +1782,8 @@
         exitEditMode();
       });
 
-      btnExport.addEventListener('click', function () {
+      /* ===== 导出 JSON ===== */
+      btnExportJson.addEventListener('click', function () {
         saveState();
         var data = collectState();
         var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -1788,6 +1791,56 @@
         var a = document.createElement('a');
         a.href = url;
         a.download = 'page-content.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      /* ===== 导出 HTML ===== */
+      btnExport.addEventListener('click', function () {
+        saveState();
+
+        var clone = document.documentElement.cloneNode(true);
+
+        clone.querySelectorAll('[contenteditable]').forEach(function (el) {
+          el.removeAttribute('contenteditable');
+        });
+        clone.querySelectorAll('[data-nav-temp="1"]').forEach(function (el) {
+          el.remove();
+        });
+        clone.querySelectorAll('.side-view-row').forEach(function (row) {
+          var title = row.querySelector('.side-view-title');
+          if (title) row.parentNode.insertBefore(title, row);
+          row.remove();
+        });
+
+        var body = clone.querySelector('body');
+        if (body) body.classList.remove('editing', 'sidebar-collapsed', 'sub-page');
+
+        var bar = clone.querySelector('#editorBar');
+        if (bar) bar.setAttribute('hidden', '');
+
+        clone.querySelectorAll('.modal.open').forEach(function (m) {
+          m.classList.remove('open');
+        });
+
+        var stamp = Date.now().toString(36);
+        clone.querySelectorAll('script').forEach(function (script) {
+          if (script.textContent && script.textContent.indexOf('gfay-page-content-v4') !== -1) {
+            script.textContent = script.textContent.replace(
+              /gfay-page-content-v4/g,
+              'gfay-page-content-v4-export-' + stamp
+            );
+          }
+        });
+
+        var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
         document.body.appendChild(a);
         a.click();
         a.remove();
