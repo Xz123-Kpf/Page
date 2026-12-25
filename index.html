@@ -484,6 +484,8 @@
       z-index: 400;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
       max-width: calc(100% - 24px);
       padding: 8px 12px;
@@ -515,6 +517,32 @@
     .mini-btn.primary { background: var(--text); color: #fff; border-color: var(--text); }
     .mini-btn.danger { color: #c00; border-color: #f0c8c8; }
     .mini-btn.danger:hover { border-color: #c00; }
+
+    .toolbar-select {
+      font: inherit;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 3px 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toolbar-select:hover { border-color: var(--text); color: var(--text); }
+
+    #fontColorInput {
+      width: 30px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
     /* ===== 弹窗 ===== */
     .modal {
@@ -634,7 +662,6 @@
 
       footer { margin-top: 40px; font-size: 12px; }
 
-
       #editorBar {
         bottom: 10px;
         gap: 6px;
@@ -644,6 +671,8 @@
         border-radius: 16px;
       }
       #editorBar .mini-btn { font-size: 11px; padding: 3px 7px; }
+      .toolbar-select { font-size: 11px; padding: 2px 4px; }
+      #fontColorInput { width: 26px; height: 24px; }
     }
 
     @media (max-width: 380px) {
@@ -771,6 +800,22 @@
     <span class="editing-tag">编辑中</span>
     <button class="mini-btn" type="button" id="btnInsertImage">插入图片</button>
     <button class="mini-btn" type="button" id="btnInsertLink">插入链接</button>
+
+    <select class="toolbar-select" id="fontSizeSelect" title="字体大小">
+      <option value="">字号</option>
+      <option value="12px">12</option>
+      <option value="14px">14</option>
+      <option value="16px">16</option>
+      <option value="18px">18</option>
+      <option value="20px">20</option>
+      <option value="24px">24</option>
+      <option value="28px">28</option>
+      <option value="32px">32</option>
+    </select>
+
+    <button class="mini-btn" type="button" id="btnBold" title="粗体"><b>B</b></button>
+    <input type="color" id="fontColorInput" value="#111111" title="字体颜色">
+
     <button class="mini-btn primary" type="button" id="btnFinishEdit">完成</button>
     <button class="mini-btn" type="button" id="btnExport">导出HTML</button>
     <button class="mini-btn" type="button" id="btnExportJson">导出JSON</button>
@@ -1002,6 +1047,10 @@
       var btnExportJson = document.getElementById('btnExportJson');
       var btnReset = document.getElementById('btnReset');
       var btnAddBigNav = document.getElementById('btnAddBigNav');
+
+      var fontSizeSelect = document.getElementById('fontSizeSelect');
+      var btnBold = document.getElementById('btnBold');
+      var fontColorInput = document.getElementById('fontColorInput');
 
       var imageModal = document.getElementById('imageModal');
       var imageUrlInput = document.getElementById('imageUrlInput');
@@ -1625,6 +1674,101 @@
         return false;
       }
 
+      function ensureEditableSelection() {
+        if (!activeEditable) {
+          alert('请先点击正文中要编辑的位置');
+          return null;
+        }
+        if (!restoreSelection()) activeEditable.focus();
+
+        var sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0) {
+          alert('请先选中要设置格式的文字');
+          return null;
+        }
+
+        var range = sel.getRangeAt(0);
+        if (!activeEditable.contains(range.commonAncestorContainer)) {
+          alert('请先选中正文中的文字');
+          return null;
+        }
+        if (range.collapsed) {
+          alert('请先选中要设置格式的文字');
+          return null;
+        }
+
+        return { sel: sel, range: range };
+      }
+
+      function applyTextStyle(styles) {
+        var ctx = ensureEditableSelection();
+        if (!ctx) return;
+
+        var sel = ctx.sel;
+        var range = ctx.range;
+
+        var span = document.createElement('span');
+        Object.keys(styles).forEach(function (key) {
+          span.style[key] = styles[key];
+        });
+
+        try {
+          var fragment = range.extractContents();
+          span.appendChild(fragment);
+          range.insertNode(span);
+
+          var newRange = document.createRange();
+          newRange.selectNodeContents(span);
+          sel.removeAllRanges();
+          sel.addRange(newRange);
+          savedRange = newRange.cloneRange();
+        } catch (e) {
+          console.warn('应用样式失败：', e);
+        }
+
+        scheduleSave();
+      }
+
+      function applyBold() {
+        var ctx = ensureEditableSelection();
+        if (!ctx) return;
+
+        var ok = false;
+        try {
+          document.execCommand('styleWithCSS', false, true);
+          ok = document.execCommand('bold', false, null);
+        } catch (e) {}
+
+        if (!ok) {
+          applyTextStyle({ fontWeight: '700' });
+          return;
+        }
+
+        captureSelection();
+        scheduleSave();
+      }
+
+      function applyColor(color) {
+        if (!color) return;
+
+        var ctx = ensureEditableSelection();
+        if (!ctx) return;
+
+        var ok = false;
+        try {
+          document.execCommand('styleWithCSS', false, true);
+          ok = document.execCommand('foreColor', false, color);
+        } catch (e) {}
+
+        if (!ok) {
+          applyTextStyle({ color: color });
+          return;
+        }
+
+        captureSelection();
+        scheduleSave();
+      }
+
       function normalizeUrl(url) {
         url = (url || '').trim();
         if (!url) return '';
@@ -1777,6 +1921,31 @@
         insertLinkIntoEditable(url, linkTextInput.value.trim());
         closeModal(linkModal);
       });
+
+      /* ===== 字体大小 / 粗体 / 颜色 ===== */
+      if (btnBold) {
+        btnBold.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+        });
+        btnBold.addEventListener('click', function () {
+          applyBold();
+        });
+      }
+
+      if (fontSizeSelect) {
+        fontSizeSelect.addEventListener('change', function () {
+          var size = fontSizeSelect.value;
+          if (!size) return;
+          applyTextStyle({ fontSize: size });
+          fontSizeSelect.value = '';
+        });
+      }
+
+      if (fontColorInput) {
+        fontColorInput.addEventListener('change', function () {
+          applyColor(fontColorInput.value);
+        });
+      }
 
       btnFinishEdit.addEventListener('click', function () {
         exitEditMode();
